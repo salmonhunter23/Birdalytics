@@ -1,0 +1,86 @@
+:root {
+  font-family: Lato, sans-serif !important;
+  font-weight: 300;
+
+  --background: #FFFFFF;
+  --blue: #004C98;
+  --gray: #ECECEC;
+  --stroke: #CFCFCF;
+  --title: #000000;
+  --text: #2A2A2A;
+  --green: #688B18;
+  --green-text: #57710E;
+  --purple: #9764B9;
+  --orange: #C76E01;
+  --gradient-green: #688b1889;
+
+  color-scheme: light;
+  color: rgba(255, 255, 255, 0.8v7);
+  background-color: var(--background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body, html, main {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+main {
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Noto Serif', serif;
+  font-weight: 600;
+  color: var(--title);
+}
+
+input, button, label, select, th, tr, td {
+  font-family: Lato, sans-serif !important;
+  font-weight: 400;
+}
+
+.leaflet-container {
+  height: 50vh;
+  width: 50vw;
+}
+
+/*Zoom Image*/
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Enlarged Image */
+.zoomed-img {
+    max-width: 75% !important;
+    max-height: 90vh !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .zoomed-img {
+        max-width: 90% !important;
+    }
+}

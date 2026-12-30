@@ -1,0 +1,424 @@
+#camInfoContainer{
+    display: flex;
+    flex-direction: row;
+    width: 100vw;
+    height: calc(100vh - 8vh);
+}
+
+.camInfoContainer {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+
+#cameraSidebar{
+    flex: 25% 0;
+    padding: 1em;
+    background-color: var(--gray);
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+#cameraSummary{
+    flex-basis: 25%;
+    background-color: var(--gray);
+    border-radius: 10px;
+    padding: 1em 2em;
+    color: var(--text);
+    min-height: 300px; 
+    min-width: 300px;
+    max-height: 405px;
+    /* remove minwidth and make fontsize responsive in future */
+}
+
+#cameraSummary p{
+    font-weight: 600;
+}
+
+/* Replace/add these */
+
+#identifyBox {
+    flex-basis: 75%;
+    display: flex;
+    color: var(--text);
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    /* max-height: 405px; */
+    overflow: hidden; /* so the image respects the box's border-radius */
+    padding: 0;       /* remove padding so image can go edge-to-edge on the left */
+}
+
+#identificationRow {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.identifyImage {
+    width: 50%;
+    min-width: 200px;
+    max-height: 405px;
+    object-fit: cover;
+    overflow: hidden;
+    border-radius: 8px 0 0 8px; /* left corners rounded, right flat */
+    display: block;
+}
+
+.identifyImagePlaceholder {
+    width: 40%;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    border-radius: 8px 0 0 8px;
+    color: #aaa;
+    font-size: 0.875rem;
+}
+
+.identifyPanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 1.25em 1.5em;
+    gap: 0;
+}
+
+.identifyPanel h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.65em 0;
+    color: var(--text);
+}
+
+#selectOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.optionsGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.manualDropdownWrapper {
+    margin-top: 1em;
+}
+
+.speciesDropdownSelected {
+    border-color: #5f8f4f !important;
+    background: #f2f8f0 !important;
+}
+
+.speciesOption {
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #fafafa;
+  transition: all 0.15s ease;
+}
+
+.speciesOption:hover {
+  background: #f5f5f5;
+  border-color: #d6d6d6;
+}
+
+.speciesOptionSelected {
+  border-color: #5f8f4f;
+  background: #f2f8f0;
+}
+
+.speciesLabel {
+  font-size: 0.95rem;
+  color: #222;
+  font-weight: 500;
+}
+
+.speciesLabelSelected {
+  font-weight: 600;
+}
+
+.speciesConfidence {
+  font-size: 0.9rem;
+  color: #9a9a9a;
+  min-width: 48px;
+  text-align: right;
+}
+
+.speciesConfidenceSelected {
+  color: #5f8f4f;
+  font-weight: 600;
+}
+
+.sideBySide{
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+}
+
+.titleSpan{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 .5em 0 1em;
+}
+
+.cameraItem{
+    background-color: #DBDBDB;
+    border-radius: 12px;
+    padding: 1em 1.5em;
+}
+
+.cameraItem p{margin: 0 0 .5em 0; font-weight: 400; color: var(--text);}
+
+.cameraItem h3{margin: 0; font-size: larger;}
+
+#cameraContent{
+    flex: 75% 0;
+    margin: 0px 2em;
+    overflow-y: scroll;
+    padding-right: 1em;
+    margin-bottom: 2em;
+}
+
+.speciesOption:hover {
+    border-color: #9ca3af !important;
+    background: #f9f9f9;
+}
+
+.speciesDropdown {
+    border-radius: 8px !important;
+    font-size: 0.875rem !important;
+}
+
+
+@media screen and (max-width: 1200px){
+
+    #identificationRow{
+        flex-direction: column;
+    }
+
+    .identifyImage, .identifyImagePlaceholder{
+        width: 100%;
+        border-radius: 0px;
+    }
+
+    #cameraSummary{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        max-width: 100%;
+    }
+}
+
+.sidebarToggle {
+    display: none;
+}
+
+.sidebarOverlay {
+    display: none;
+}
+
+.saveButton {
+    margin-top: 1em;
+    margin-right: 1em;
+    padding: 0.75em 1em;
+    background-color: var(--green);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.saveButton:hover:not(:disabled) {
+    background-color: #5a7814;
+    transform: scale(1.05);
+}
+
+.saveButton:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.saveButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.buttonSaving {
+    animation: pulse 1s infinite;
+}
+
+.buttonSuccess {
+    background-color: #4CAF50;
+    animation: slideInCheck 0.5s ease;
+}
+
+.buttonError {
+    background-color: #f44336;
+    animation: shake 0.5s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes slideInCheck {
+    0% {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scaleX(1.1);
+    }
+    100% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.resetButton {
+    margin-top: 0.5em;
+    padding: 0.75em 1em;
+    background-color: #f0f0f0;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.resetButton:hover {
+    background-color: #e0e0e0;
+}
+
+@media screen and (max-width: 1024px) {
+
+    .sidebarToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        left: 0;
+        top: 25%;
+        transform: translateY(-50%);
+        z-index: 200;
+        background-color: var(--blue-300);
+        border: none;
+        border-radius: 0 8px 8px 0;
+        padding: 0.75em 0.4em;
+        cursor: pointer;
+        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+        transition: left 0.3s ease;
+        color: var(--text);
+    }
+
+    .sidebarToggleOpen {
+        left: 300px;
+    }
+
+    .sidebarOverlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 199;
+    }
+
+    #cameraSidebar {
+        position: fixed;
+        top: 8vh;
+        left: 0;
+        width: 300px;
+        height: calc(100vh - 8vh);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 200;
+        flex: unset;
+    }
+
+    #cameraSidebar.sidebarOpen {
+        transform: translateX(0);
+    }
+
+    #cameraContent {
+        flex: unset;
+        width: 90%;
+        margin: 0px auto;
+        padding: 0px 1em
+    }
+
+    #cameraContent h1{
+        margin-right: 0px !important;
+    }
+
+    #cameraSummary {
+        margin-bottom: 2.5em;
+        max-width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media screen and (max-width: 590px){
+    #cameraSummary {
+        display: flex;
+        flex-direction: column;
+        gap: 0px
+    }
+    
+    #progressSection{
+        margin-bottom: .5em;
+    }
+}
+
+@media screen and (max-width: 450px){
+    #cameraContent{
+        margin: 0px .5em;
+        padding: 0px .5em;
+    }
+
+    #camInfoContainer{
+        justify-content: center;
+    }
+
+    #cameraSummary {
+        padding: 1em;
+        max-width: 80%;
+    }
+}
