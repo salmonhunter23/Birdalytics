@@ -1,0 +1,35 @@
+# Local secrets/configuration
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.pfx
+*Creds*.txt
+members.txt
+# Private data and model files
+authorized-data/
+data/
+backups/
+*.dump
+*.sql
+*.sqlite*
+*.db
+*.pt
+*.pth
+*.onnx
+/test-uploads/
+/archive/
+# Generated files and dependencies
+node_modules/
+dist/
+build/
+backend/static/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

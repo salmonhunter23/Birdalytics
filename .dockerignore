@@ -1,0 +1,16 @@
+**/.env
+**/.env.*
+.git
+**/.git
+**/node_modules
+**/dist
+backend/static
+**/__pycache__
+**/*.pt
+**/*.dump
+**/*.sql
+**/*.db
+**/*Creds*.txt
+**/members.txt
+archive
+test-uploads
